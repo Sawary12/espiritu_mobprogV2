@@ -25,3 +25,10 @@ Instead of hardcoding each post and notification widget manually inside a static
 - Custom Color Palette (Enhancement 5)
   - How I did it: I have updated the constant.dart file with cohesive deep plum and rose palette (fbPrimary, fbSecondary, fbDarkPrimary, fbLightPrimary, fbTextColorWhite) and used it in all header, icon, and unread notification highlights.
   - Challenge and solution: Use of transparency of the color (0.15) in unread notification in this case leads to syntax error in the form of fbLightPrimary(0.15). In order to fix the problem I’ve changed it into fbLightPrimary.withOpacity(0.15).
+
+  ## Lab Activity 3: discussion
+
+- **Custom Profile & Follower Stats:** Customized your profile header and the app bar's home screen title, as well as the custom follower and following statistics in `ProfileScreen`.
+- **Flexibility for Images:** Supported local and remote image sources for all `NewsfeedCard` and `NotificationItem` types, with safe default images if an asset cannot be used.
+- **Profile Tabs and Reusing `NewsfeedCard` Widget:** Implemented the **Posts** tab by reusing the `NewsfeedCard`, the **About** tab with personal information in `CustomInfo`, and the **Photos** tab using `GridView`. Each `GridView` is built to have two columns.
+- **Dynamically Adjusted Tabbar Height & Scroll Adjustment:** Replaced the statically defined height in the `TabBarView` and adjusted the physics on the inner `GridView` so that the scroll reaches the end properly.

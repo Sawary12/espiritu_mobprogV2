@@ -2,6 +2,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:espiritu_mobprog/constants.dart';
 import 'package:espiritu_mobprog/screens/newsfeed_screen.dart';
 import 'package:espiritu_mobprog/screens/notification_screen.dart';
+import 'package:espiritu_mobprog/screens/profile_screen.dart';
 import 'package:espiritu_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,12 +17,11 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  
   final List<String> _titles = [
-    'ConnectHub', 
+    'ConnectHub',
     'Notifications',
     'Friends',
-    'Menu',
+    'Mustafa Al-Sawairi',
   ];
 
   @override
@@ -46,12 +46,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-      
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
           Center(child: Text('Friends Screen')),
-          Center(child: Text('Menu Screen')),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -60,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed, 
+        type: BottomNavigationBarType.fixed,
         showUnselectedLabels: false,
         showSelectedLabels: false,
         onTap: _onTappedBar,
@@ -71,7 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Notifications',
           ),
           BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
-          BottomNavigationBarItem(icon: Icon(Icons.menu), label: 'Menu'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: fbPrimary,
         unselectedItemColor: Colors.grey,

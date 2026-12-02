@@ -5,7 +5,7 @@ class NotificationItem extends StatelessWidget {
   final String name;
   final String postContent;
   final String timeAgo;
-  final String profileImage;
+  final String? profileImage;
   final bool isRead;
 
   const NotificationItem({
@@ -13,25 +13,21 @@ class NotificationItem extends StatelessWidget {
     required this.name,
     required this.postContent,
     required this.timeAgo,
-    required this.profileImage,
+    this.profileImage,
     this.isRead = false,
   });
 
-  bool get _isNetworkImage {
-    final lower = profileImage.toLowerCase();
-    return lower.startsWith('http://') || lower.startsWith('https://');
-  }
-
-  ImageProvider get _avatarProvider {
-    return _isNetworkImage
-        ? NetworkImage(profileImage)
-        : AssetImage(profileImage) as ImageProvider;
-  }
-
   @override
   Widget build(BuildContext context) {
+    final bool hasAvatar = profileImage != null && profileImage!.isNotEmpty;
+    final ImageProvider? avatarProvider = !hasAvatar
+        ? null
+        : (profileImage!.startsWith('http://') ||
+                profileImage!.startsWith('https://'))
+            ? NetworkImage(profileImage!)
+            : AssetImage(profileImage!) as ImageProvider;
+
     return Container(
-      // Highlights unread notifications using your light primary color
       color: isRead ? Colors.white : fbLightPrimary.withValues(alpha: 0.15),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
@@ -40,9 +36,11 @@ class NotificationItem extends StatelessWidget {
           CircleAvatar(
             radius: 26,
             backgroundColor: Colors.grey[300],
-            backgroundImage: _avatarProvider,
-            onBackgroundImageError: (exception, stackTrace) {},
-            child: profileImage.isEmpty
+            backgroundImage: avatarProvider,
+            onBackgroundImageError: hasAvatar
+                ? (exception, stackTrace) {}
+                : null,
+            child: !hasAvatar
                 ? const Icon(Icons.person, color: Colors.black54)
                 : null,
           ),
