@@ -37,12 +37,12 @@ class _ProfileScreenState extends State<ProfileScreen>
   double _currentTabHeight() {
     switch (_tabController.index) {
       case 1: // About
-        return ScreenUtil().setHeight(320);
-      case 2: // Photos (3 rows of 2 items * ~160 + padding)
-        return ScreenUtil().setHeight(540);
+        return ScreenUtil().setHeight(420);
+      case 2: // Photos
+        return ScreenUtil().setHeight(560);
       case 0: // Posts
       default:
-        return ScreenUtil().setHeight(1150);
+        return ScreenUtil().setHeight(1400);
     }
   }
 
@@ -81,6 +81,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                         backgroundImage: const AssetImage(
                           'assets/images/profile_pic.jpg',
                         ),
+                        onBackgroundImageError: (exception, stackTrace) {},
                       ),
                       Positioned(
                         bottom: 0,
@@ -212,72 +213,78 @@ class _ProfileScreenState extends State<ProfileScreen>
   }
 
   Widget _posts() {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: const [
-        NewsfeedCard(
-          userName: 'Mustafa Qureshi Al-Sawairi',
-          postContent:
-              'على شاشة جهاز الروح فتّحت، وبفلاتر كل سطر بالعين فتّحت، ونشر منشور والبروفايل فتّحت، و لگيت الناس تحچي بشوگ ويّاي',
-          date: 'Today at 10:30 AM',
-          numOfLikes: 142,
-          numOfComments: 18,
-          numOfShares: 4,
-          hasImage: false,
-          profileImage: 'assets/images/profile_pic.jpg',
-        ),
-        NewsfeedCard(
-          userName: 'Mustafa Qureshi Al-Sawairi',
-          postContent:
-              'Checking on the Colocasia and shade garden after a rainy afternoon in Manila. 🌱',
-          date: 'Yesterday at 4:15 PM',
-          numOfLikes: 98,
-          numOfComments: 12,
-          numOfShares: 2,
-          hasImage: true,
-          profileImage: 'assets/images/profile_pic.jpg',
-          postImage: 'assets/images/colocasia-red.jpg',
-        ),
-        NewsfeedCard(
-          userName: 'Mustafa Qureshi Al-Sawairi',
-          postContent:
-              'İmkânın sınırını görmek için imkânsızı denemek lazım.',
-          date: '3 days ago',
-          numOfLikes: 215,
-          numOfComments: 27,
-          numOfShares: 9,
-          hasImage: false,
-          profileImage: 'assets/images/profile_pic.jpg',
-        ),
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: const [
+          NewsfeedCard(
+            userName: 'Mustafa Qureshi Al-Sawairi',
+            postContent:
+                'على شاشة جهاز الروح فتّحت، وبفلاتر كل سطر بالعين فتّحت، ونشر منشور والبروفايل فتّحت، و لگيت الناس تحچي بشوگ ويّاي',
+            date: 'Today at 10:30 AM',
+            numOfLikes: 142,
+            numOfComments: 18,
+            numOfShares: 4,
+            hasImage: false,
+            profileImage: 'assets/images/profile_pic.jpg',
+          ),
+          NewsfeedCard(
+            userName: 'Mustafa Qureshi Al-Sawairi',
+            postContent:
+                'Checking on the Colocasia and shade garden after a rainy afternoon in Manila. 🌱',
+            date: 'Yesterday at 4:15 PM',
+            numOfLikes: 98,
+            numOfComments: 12,
+            numOfShares: 2,
+            hasImage: true,
+            profileImage: 'assets/images/profile_pic.jpg',
+            postImage: 'assets/images/colocasia-red.jpg',
+          ),
+          NewsfeedCard(
+            userName: 'Mustafa Qureshi Al-Sawairi',
+            postContent:
+                'İmkânın sınırını görmek için imkânsızı denemek lazım.',
+            date: '3 days ago',
+            numOfLikes: 215,
+            numOfComments: 27,
+            numOfShares: 9,
+            hasImage: false,
+            profileImage: 'assets/images/profile_pic.jpg',
+          ),
+        ],
+      ),
     );
   }
 
   Widget _about() {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: const [
-        CustomInfo(
-          name: 'From',
-          post: 'KirKuk, Iraq',
-          description:
-              'مدينة في شمال العراق، تشتهر بتاريخها الغني وثقافتها المتنوعة',
-          avatarImage: 'https://dckurd.org/wp-content/uploads/2018/12/IMG_6857.jpg',
-        ),
-        CustomInfo(
-          name: 'Lives in',
-          post: 'Manila, Philippines',
-          description: 'Metro Manila, National Capital Region',
-          avatarImage: 'https://cdn.britannica.com/81/196781-050-CA29F2C8/Manila.jpg',
-        ),
-        CustomInfo(
-          name: 'Relationship Status',
-          post: 'in a relationship with Rawan Ali',
-          description:
-              'since july 2025 ',
-          avatarImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDsaMh_n6v7tR4DB1okzchFijkPVsB1PDJ8f-4RX9btwHPhWz4N6cfNuY&s=10',
-        ),
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: const [
+          CustomInfo(
+            name: 'From',
+            post: 'KirKuk, Iraq',
+            description:
+                'مدينة في شمال العراق، تشتهر بتاريخها الغني وثقافتها المتنوعة',
+            avatarImage:
+                'https://dckurd.org/wp-content/uploads/2018/12/IMG_6857.jpg',
+          ),
+          CustomInfo(
+            name: 'Lives in',
+            post: 'Manila, Philippines',
+            description: 'Metro Manila, National Capital Region',
+            avatarImage:
+                'https://cdn.britannica.com/81/196781-050-CA29F2C8/Manila.jpg',
+          ),
+          CustomInfo(
+            name: 'Relationship Status',
+            post: 'in a relationship with Rawan Ali',
+            description: 'since july 2025',
+            avatarImage:
+                'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDsaMh_n6v7tR4DB1okzchFijkPVsB1PDJ8f-4RX9btwHPhWz4N6cfNuY&s=10',
+          ),
+        ],
+      ),
     );
   }
 
@@ -305,6 +312,14 @@ class _ProfileScreenState extends State<ProfileScreen>
           child: Image.network(
             url,
             fit: BoxFit.cover,
+            loadingBuilder: (context, child, loadingProgress) {
+              if (loadingProgress == null) return child;
+              return Container(
+                color: Colors.grey[200],
+                alignment: Alignment.center,
+                child: const CircularProgressIndicator(strokeWidth: 2),
+              );
+            },
             errorBuilder: (context, error, stackTrace) {
               return Container(
                 color: Colors.grey[300],
